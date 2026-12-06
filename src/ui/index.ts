@@ -34,7 +34,13 @@ export {
   type ToggleProps,
 } from "./FormControls";
 export { Icon, type IconProps } from "./Icon";
-export { ListItem, type ListItemProps } from "./ListItem";
+export {
+  ListItem,
+  ListItemCard,
+  type ListItemCardProps,
+  type ListItemProps,
+  type ListItemVariant,
+} from "./ListItem";
 export { Tabs, TabTrigger, type TabsProps, type TabTriggerProps } from "./Tabs";
 export {
   Attachment,
