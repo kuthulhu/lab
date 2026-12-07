@@ -1,26 +1,26 @@
 .card {
   position: relative;
-  width: 384px;
+  width: 328px;
   max-width: 100%;
-  height: 404px;
+  min-height: 474px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   background: var(--bg);
-  overflow: clip;
+  box-shadow: var(--shadow-lg);
 }
 
 .banner {
   position: relative;
   width: 100%;
   height: 156px;
-  border-bottom: 1px solid var(--border);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
   overflow: clip;
 }
 
 .bannerCenter {
   position: absolute;
   left: calc(50% + 0.5px);
-  top: calc(50% + 1px);
+  top: calc(50% + 0.5px);
   width: 401px;
   height: 229px;
   transform: translate(-50%, -50%);
@@ -33,12 +33,6 @@
   max-width: none;
   object-fit: cover;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 240ms ease-out;
-}
-
-.bannerImg[data-loaded] {
-  opacity: 1;
 }
 
 .pixelCanvas {
@@ -50,44 +44,20 @@
   mix-blend-mode: screen;
 }
 
-.sheet {
+/* Figma 2:1719 rounded-xl 106x106 avatar overlapping the banner */
+.avatar {
   position: absolute;
-  left: 50%;
-  top: 127px;
-  width: min(312px, calc(100% - 32px));
-  height: 241px;
-  transform: translateX(-50%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-2xl);
-  background: var(--bg);
-  box-shadow: var(--shadow-xl);
-}
-
-.avatarWrap {
-  position: absolute;
-  left: 11px;
-  top: -29px;
+  left: 16px;
+  top: 72px;
+  z-index: 2;
   width: 106px;
   height: 106px;
-}
-
-.avatar {
-  position: relative;
-  width: 100%;
-  height: 100%;
   border: 1px solid var(--border-inverse);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 4px 6px rgb(0 0 0 / 0.1),
+    0 10px 15px rgb(0 0 0 / 0.1);
   overflow: clip;
-}
-
-.crystalCanvas {
-  position: absolute;
-  inset: -12px;
-  z-index: 2;
-  width: 130px;
-  height: 130px;
-  opacity: 0;
-  pointer-events: none;
 }
 
 .avatarCrop {
@@ -108,26 +78,14 @@
   width: 99.97%;
   height: 100.7%;
   max-width: none;
-  opacity: 0;
-  transition: opacity 240ms ease-out;
 }
 
-.avatarImg[data-loaded] {
-  opacity: 1;
-}
-
-.avatarShadow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: var(--inset-shadow-sm);
-  pointer-events: none;
-}
-
+/* Figma 2:1721 action buttons overlapping bottom-right of banner */
 .actions {
   position: absolute;
-  right: 11px;
-  top: 11px;
+  right: 16px;
+  top: 142px;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -167,11 +125,6 @@
 .messageBtn:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
-}
-
-.messageBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .envelopeIcon {
@@ -237,21 +190,15 @@
   box-shadow: none;
 }
 
-.followBtn[aria-pressed="true"]:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
-.followBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+/* Figma 10:3198 body stack */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+  padding: 36px var(--space-4) var(--space-4);
 }
 
 .identity {
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  top: 85px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -271,37 +218,327 @@
   color: var(--text-2);
 }
 
-.stats {
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  top: 171px;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1-5);
-  margin: 0;
-}
-
-.statTile {
-  flex: 1 0 0;
-  min-width: 0;
+/* Achievements & Highlights */
+.achSection,
+.highlightsSection {
   display: flex;
   flex-direction: column;
-  gap: var(--space-px);
-  padding: var(--space-1-5) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  gap: var(--space-1);
 }
 
-.statValue {
+.sectionLabel {
   margin: 0;
-  font: var(--weight-regular) var(--text-body-md) var(--font-sans);
-  font-variant-numeric: tabular-nums;
+  font: var(--weight-medium) var(--text-body-sm) var(--font-sans);
+  color: var(--text-3);
+}
+
+.achGridWrap {
+  position: relative;
+}
+
+.achGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.achTrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Reusable 48px & 64px achievement badge */
+.achBadge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.achBadge[data-size="64"] {
+  width: 64px;
+  height: 64px;
+}
+
+.achBaseWrap {
+  position: absolute;
+  inset: 2.08%;
+  pointer-events: none;
+}
+
+.achBadge[data-shape="shield"] .achBaseWrap {
+  inset: 4.17% 8.33% 2.5% 8.33%;
+}
+
+.achBadge[data-shape="hex"] .achBaseWrap {
+  inset: 2.58% 6.7%;
+}
+
+.achBaseImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.14));
+}
+
+.achNoise {
+  position: absolute;
+  inset: 0;
+  background-image: url("/profile-cards/mira-noise.webp");
+  background-size: 512px 512px;
+  background-position: top left;
+  opacity: 0.06;
+  pointer-events: none;
+  mask-image: url("/profile-cards/ach-mask-circle.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 95.8% 95.8%;
+  mask-mode: alpha;
+  -webkit-mask-image: url("/profile-cards/ach-mask-circle.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 95.8% 95.8%;
+}
+
+.achBadge[data-shape="shield"] .achNoise {
+  mask-image: url("/profile-cards/ach-mask-shield.svg");
+  mask-size: 83.3% 93.3%;
+  -webkit-mask-image: url("/profile-cards/ach-mask-shield.svg");
+  -webkit-mask-size: 83.3% 93.3%;
+}
+
+.achBadge[data-shape="hex"] .achNoise {
+  mask-image: url("/profile-cards/ach-mask-hex.svg");
+  mask-size: 86.6% 94.8%;
+  -webkit-mask-image: url("/profile-cards/ach-mask-hex.svg");
+  -webkit-mask-size: 86.6% 94.8%;
+}
+
+.achIcon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: #fafafa;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18));
+  pointer-events: none;
+}
+
+.achBadge[data-shape="shield"] .achIcon {
+  transform: translateY(-2px);
+}
+
+.achCountPill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--text);
+  font: var(--weight-medium) var(--text-body-xs) var(--font-sans);
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* Figma 11:3345 achivement-hover popover */
+.achPopover {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 288px;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-2xl);
+  transform-origin: bottom center;
+  animation: popoverIn 180ms var(--ease-out) forwards;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 6px)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+/* Figma 11:3346 Frame 49 */
+.achShowcase {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 108px;
+  border: 1px solid var(--border-inverse-strong);
+  border-radius: var(--radius-lg);
+  background: var(--fill);
+  overflow: clip;
+}
+
+.holoMosaic {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.achShowcaseBadge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  opacity: 0;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+  animation: badgePop 680ms linear 40ms forwards;
+}
+
+@keyframes badgePop {
+  0% {
+    opacity: 0;
+    transform: perspective(500px) rotateY(-360deg) scale(0.86);
+    animation-timing-function: linear;
+  }
+  18% {
+    opacity: 1;
+    transform: perspective(500px) rotateY(-240deg) scale(0.92);
+    animation-timing-function: linear;
+  }
+  42% {
+    opacity: 1;
+    transform: perspective(500px) rotateY(-120deg) scale(0.97);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(500px) rotateY(0deg) scale(1);
+  }
+}
+
+.achHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.achTitle {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-h3) var(--font-heading);
+  letter-spacing: var(--tracking-h3);
   color: var(--text);
 }
 
-.statLabel {
+.achDesc {
+  margin: 0;
+  font: var(--weight-medium) var(--text-body-sm) var(--font-sans);
+  color: var(--text);
+}
+
+.achDivider {
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.achHistory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.achHistoryRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
   font: var(--weight-medium) var(--text-body-xs) var(--font-sans);
+}
+
+.achDate {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 38px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.achEntryText {
+  margin: 0;
+  flex: 1 0 0;
+  min-width: 0;
   color: var(--text-2);
+}
+
+/* Highlights row */
+.highlightRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.highlightIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  color: var(--text);
+}
+
+.highlightText {
+  font: var(--weight-medium) var(--text-body-sm) var(--font-sans);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achPopover {
+    animation: popoverFade 140ms ease forwards;
+  }
+
+  .achShowcaseBadge {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@keyframes popoverFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
 }

@@ -52,7 +52,7 @@ export default function FormControlsDemo() {
             onChange={() => setPlan("starter")}
             title="Starter"
             description="Up to 3 projects and community support."
-            trailing={<Badge variant="secondary">Free</Badge>}
+            trailing={<Badge color="tinted">Free</Badge>}
           />
           <RadioItem
             name="plan"

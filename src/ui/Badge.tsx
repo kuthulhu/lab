@@ -1,8 +1,16 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import styles from "./Badge.module.css";
 
-export type BadgeVariant = "soft" | "solid" | "secondary" | "destructive" | "outline";
-export type BadgeColor = "neutral" | "accent" | "success" | "warning" | "danger" | "info";
+export type BadgeVariant = "primary" | "secondary";
+export type BadgeColor =
+  | "default"
+  | "tinted"
+  | "destructive"
+  | "outline"
+  | "accent"
+  | "success"
+  | "warning"
+  | "info";
 export type BadgeSize = "default" | "large";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -13,9 +21,11 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   trailingIcon?: ReactNode;
 }
 
+const SECONDARY_COLORS = new Set<BadgeColor>(["accent", "success", "warning", "info"]);
+
 export function Badge({
-  variant = "soft",
-  color = "neutral",
+  variant,
+  color = "default",
   size = "default",
   leadingIcon,
   trailingIcon,
@@ -23,10 +33,13 @@ export function Badge({
   children,
   ...rest
 }: BadgeProps) {
+  const resolvedVariant: BadgeVariant =
+    variant ?? (SECONDARY_COLORS.has(color) ? "secondary" : "primary");
+
   const classes = [
     styles.badge,
     size === "large" ? styles.sizeLarge : styles.sizeDefault,
-    styles[variant],
+    styles[resolvedVariant],
     styles[color],
     className,
   ]

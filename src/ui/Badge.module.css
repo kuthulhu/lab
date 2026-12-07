@@ -33,22 +33,22 @@
   padding: var(--space-px) var(--space-1);
 }
 
-/* Solid (neutral inverse) */
+/* Primary colors (Default, Tinted, Destructive, Outline) */
 
-.solid {
+.default {
   background: var(--inverse-low);
   color: var(--text-inverse);
 }
 
-/* Secondary / Soft neutral */
-
-.secondary,
-.soft.neutral {
+.tinted {
   background: var(--surface-2);
   color: var(--text);
 }
 
-/* Outline */
+.destructive {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
 
 .outline {
   background: var(--bg);
@@ -56,30 +56,24 @@
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
-/* Destructive / Soft status & accent */
+/* Secondary colors (Accent, Success, Warning, Info) */
 
-.destructive,
-.soft.danger {
-  background: var(--danger-soft);
-  color: var(--danger-text);
-}
-
-.soft.accent {
+.accent {
   background: var(--accent-soft);
   color: var(--accent-text-strong);
 }
 
-.soft.success {
+.success {
   background: var(--success-soft);
   color: var(--success-strong);
 }
 
-.soft.warning {
+.warning {
   background: var(--warning-soft);
   color: var(--warning-strong);
 }
 
-.soft.info {
+.info {
   background: var(--info-soft);
   color: var(--info-strong);
 }

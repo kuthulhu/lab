@@ -1,15 +1,15 @@
-import { Badge, type BadgeColor, type BadgeVariant } from "../Badge";
+import { Badge, type BadgeColor } from "../Badge";
 import { Icon } from "../Icon";
 import { DemoRow, DemoSection, DemoStack } from "./DemoLayout";
 
-const BASE_VARIANTS: { label: string; variant: BadgeVariant }[] = [
-  { label: "Solid", variant: "solid" },
-  { label: "Secondary", variant: "secondary" },
-  { label: "Destructive", variant: "destructive" },
-  { label: "Outline", variant: "outline" },
+const PRIMARY_COLORS: { label: string; color: BadgeColor }[] = [
+  { label: "Default", color: "default" },
+  { label: "Tinted", color: "tinted" },
+  { label: "Destructive", color: "destructive" },
+  { label: "Outline", color: "outline" },
 ];
 
-const STATUS_COLORS: { label: string; color: BadgeColor }[] = [
+const SECONDARY_COLORS: { label: string; color: BadgeColor }[] = [
   { label: "Accent", color: "accent" },
   { label: "Success", color: "success" },
   { label: "Warning", color: "warning" },
@@ -21,15 +21,15 @@ export default function BadgeDemo() {
     <DemoStack>
       <DemoSection title="Default">
         <DemoRow>
-          {BASE_VARIANTS.map(({ label, variant }) => (
-            <Badge key={label} variant={variant} size="default">
+          {PRIMARY_COLORS.map(({ label, color }) => (
+            <Badge key={label} variant="primary" color={color} size="default">
               {label}
             </Badge>
           ))}
         </DemoRow>
         <DemoRow>
-          {STATUS_COLORS.map(({ label, color }) => (
-            <Badge key={label} variant="soft" color={color} size="default">
+          {SECONDARY_COLORS.map(({ label, color }) => (
+            <Badge key={label} variant="secondary" color={color} size="default">
               {label}
             </Badge>
           ))}
@@ -38,15 +38,15 @@ export default function BadgeDemo() {
 
       <DemoSection title="Large">
         <DemoRow>
-          {BASE_VARIANTS.map(({ label, variant }) => (
-            <Badge key={label} variant={variant} size="large">
+          {PRIMARY_COLORS.map(({ label, color }) => (
+            <Badge key={label} variant="primary" color={color} size="large">
               {label}
             </Badge>
           ))}
         </DemoRow>
         <DemoRow>
-          {STATUS_COLORS.map(({ label, color }) => (
-            <Badge key={label} variant="soft" color={color} size="large">
+          {SECONDARY_COLORS.map(({ label, color }) => (
+            <Badge key={label} variant="secondary" color={color} size="large">
               {label}
             </Badge>
           ))}
@@ -55,21 +55,20 @@ export default function BadgeDemo() {
 
       <DemoSection title="With icons">
         <DemoRow>
-          <Badge variant="solid" size="default" leadingIcon={<Icon name="bookmark-simple" size={14} />}>
+          <Badge color="default" size="default" leadingIcon={<Icon name="bookmark-simple" size={14} />}>
             Default
           </Badge>
-          <Badge variant="solid" size="large" trailingIcon={<Icon name="arrow-up-right" size={16} />}>
+          <Badge color="default" size="large" trailingIcon={<Icon name="arrow-up-right" size={16} />}>
             Large
           </Badge>
           <Badge
-            variant="soft"
             color="success"
             size="default"
             leadingIcon={<Icon name="check-circle" weight="fill" size={14} />}
           >
             Verified
           </Badge>
-          <Badge variant="outline" size="large" trailingIcon={<Icon name="arrow-up-right" size={16} />}>
+          <Badge color="outline" size="large" trailingIcon={<Icon name="arrow-up-right" size={16} />}>
             v2.4
           </Badge>
         </DemoRow>
